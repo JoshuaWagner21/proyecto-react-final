@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Notebook Gamer ASUS",
+      "description": "Notebook gamer con RTX 4060, 16GB RAM y SSD NVMe.",
+      "price": 1200,
+      "image": "https://i.imgur.com/Z7pQZ5L.jpeg"
+    },
+    {
+      "id": "2",
+      "name": "iPhone 14 Pro",
+      "description": "Smartphone de alta gama con chip A16 Bionic.",
+      "price": 1500,
+      "image": "https://i.imgur.com/GpQfV0w.jpeg"
+    },
+    {
+      "id": "3",
+      "name": "Silla Gamer Redragon",
+      "description": "Silla ergonómica con cuero ecológico premium.",
+      "price": 350,
+      "image": "https://i.imgur.com/xR8E2Bf.jpeg"
+    }
+  ]
+}
