@@ -8,12 +8,10 @@ export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
     setError("");
 
     if (!email || !password) {
@@ -21,7 +19,6 @@ export default function Login() {
       return;
     }
 
-    // Login simulado (crea usuario ● admin si incluye "admin")
     const success = login(email, password);
 
     if (!success) {
@@ -33,74 +30,48 @@ export default function Login() {
   };
 
   return (
-    <div className="login-page" style={styles.page}>
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <h2 style={styles.title}>Iniciar sesión</h2>
+    <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
+      <div className="card shadow-lg p-4" style={{ width: "380px" }}>
+        <h3 className="text-center mb-3 text-primary fw-bold">Iniciar sesión</h3>
 
-        {error && <p style={styles.error}>{error}</p>}
+        {error && (
+          <div className="alert alert-danger text-center py-2">
+            {error}
+          </div>
+        )}
 
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={styles.input}
-        />
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label fw-semibold">Correo electrónico</label>
+            <input
+              type="email"
+              className="form-control"
+              placeholder="correo@gmail.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
 
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={styles.input}
-        />
+          <div className="mb-3">
+            <label className="form-label fw-semibold">Contraseña</label>
+            <input
+              type="password"
+              className="form-control"
+              placeholder="********"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
 
-        <button type="submit" style={styles.button}>
-          Ingresar
-        </button>
-      </form>
+          <button
+            type="submit"
+            className="btn btn-primary w-100 fw-bold mt-2"
+          >
+            Ingresar
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
 
-const styles = {
-  page: {
-    display: "flex",
-    justifyContent: "center",
-    marginTop: "50px",
-  },
-  form: {
-    width: "300px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "15px",
-    padding: "25px",
-    background: "#fff",
-    borderRadius: "10px",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-  },
-  title: {
-    textAlign: "center",
-    marginBottom: "10px",
-  },
-  error: {
-    background: "#ffdddd",
-    padding: "8px",
-    borderRadius: "5px",
-    color: "#c00",
-    fontSize: "14px",
-  },
-  input: {
-    padding: "10px",
-    borderRadius: "5px",
-    border: "1px solid #aaa",
-  },
-  button: {
-    padding: "10px",
-    background: "#007bff",
-    color: "#fff",
-    borderRadius: "5px",
-    border: "none",
-    cursor: "pointer",
-  },
-};

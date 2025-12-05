@@ -17,7 +17,7 @@ export default function ProductDetail() {
   if (!product) return <p>Cargando...</p>;
 
   return (
-    <div className="product-detail-info">
+    <div className="detail">
       <img src={product.image} alt={product.name} />
       <h1>{product.name}</h1>
       <p>{formatPrice(product.price)}</p>

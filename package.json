@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "bootstrap": "^5.3.8",
     "components": "^0.1.0",
     "icons": "^1.0.0",
     "react": "^19.2.0",
